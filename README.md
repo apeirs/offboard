@@ -2,6 +2,18 @@
 
 When a signer is removed from a team's home Safe, Offboard removes the same signer from the team's Safes on other chains.
 
+**Live on mainnet.** In our own test, a signer was removed from a Safe on Base. The Safe on Unichain dropped the same signer 2 seconds later, by the chains'
+block times: [removal on Base](https://basescan.org/tx/0x8c613cd8ff71660ece998ed57ff8180ca80896c83cc00d25c18998444cece412), [`react()` on Reactive](https://reactscan.net/tx/0x12d23dccfa9b56ab84fe704d33fba3e5d540542cc2ce0c406fc8c730d5448482),
+[removal on Unichain](https://uniscan.xyz/tx/0x87e7814eaaae9c73af4ee020c3b896071d161c541b21bf229148643211662d6a). [Owners before and after](#live-runs) ·
+[Video](https://apeirs.github.io/offboard/demo.mp4) (no sound)
+
+| Contract | Chain | Address |
+|---|---|---|
+| `OffboardReactive` | Reactive | [`0x70C9B076fFBF393e88E687C0c0Bf75ccD26464d8`](https://reactscan.net/address/0x70C9B076fFBF393e88E687C0c0Bf75ccD26464d8) |
+| `OffboardModule` | Unichain | [`0xd5DFa13F54363d4D1FA2fa9f24447DF35b138639`](https://uniscan.xyz/address/0xd5DFa13F54363d4D1FA2fa9f24447DF35b138639) |
+| Home Safe (demo) | Base | [`0x947F14bD71F9d3a2057482c8dd4C32c05BECd722`](https://basescan.org/address/0x947F14bD71F9d3a2057482c8dd4C32c05BECd722) |
+| Other Safe (demo) | Unichain | [`0x0F6846C5C17E87ad42BfC0b03335827C6e4aCCe2`](https://uniscan.xyz/address/0x0F6846C5C17E87ad42BfC0b03335827C6e4aCCe2) |
+
 ## The problem
 
 Each Safe keeps its own owner list, on its own chain. If a signer leaves or loses a key, removing them on one chain
@@ -120,4 +132,23 @@ one complete removal, on the home chain, Reactive and the destination. Both only
 ## Live runs
 
 There is no audit, and there are no outside users. A live run of our own is listed here, with its three transactions, after
-`tools/evidence.sh` has passed on it. None is listed yet.
+`tools/evidence.sh` has passed on it. 
+
+**One loop, run by us as a test.**
+
+Signer removed: `0xa0aaa89dda06577b700aacd1629bce9aca74887d`
+
+| Step | Chain | Block | Time (UTC) | Gas used | Transaction |
+|---|---|---|---|---|---|
+| Signer removed from the home Safe | Base | 77859226 | 2027-01-01 00:10:20 | 93383 | https://basescan.org/tx/0x8c613cd8ff71660ece998ed57ff8180ca80896c83cc00d25c18998444cece412 |
+| `react()` | Reactive | 14376320 | 2027-01-01 00:10:20 | 116018 | https://reactscan.net/tx/0x12d23dccfa9b56ab84fe704d33fba3e5d540542cc2ce0c406fc8c730d5448482 |
+| Callback: signer removed from the other Safe | Unichain | 68013863 | 2027-01-01 00:10:22 | 171351 | https://uniscan.xyz/tx/0x87e7814eaaae9c73af4ee020c3b896071d161c541b21bf229148643211662d6a |
+
+First to last: 2 seconds, by the chains' block times. Gas is for the whole transaction.
+
+| Safe | When | Owners | Threshold |
+|---|---|---|---|
+| Home, Base | before | 3: 0xf85d...567D, 0x4891...BFFB, 0xa0aa...887d | 2 |
+| Home, Base | after | 2: 0xf85d...567D, 0x4891...BFFB | 2 |
+| Destination, Unichain | before | 3: 0xf85d...567D, 0x4891...BFFB, 0xa0aa...887d | 2 |
+| Destination, Unichain | after | 2: 0xf85d...567D, 0x4891...BFFB | 2 |
