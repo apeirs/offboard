@@ -14,6 +14,8 @@ block times: [removal on Base](https://basescan.org/tx/0x8c613cd8ff71660ece998ed
 | Home Safe (demo) | Base | [`0x947F14bD71F9d3a2057482c8dd4C32c05BECd722`](https://basescan.org/address/0x947F14bD71F9d3a2057482c8dd4C32c05BECd722) |
 | Other Safe (demo) | Unichain | [`0x0F6846C5C17E87ad42BfC0b03335827C6e4aCCe2`](https://uniscan.xyz/address/0x0F6846C5C17E87ad42BfC0b03335827C6e4aCCe2) |
 
+Both contracts are verified on Sourcify, exact match: [reactive](https://repo.sourcify.dev/1597/0x70C9B076fFBF393e88E687C0c0Bf75ccD26464d8), [module](https://repo.sourcify.dev/130/0xd5DFa13F54363d4D1FA2fa9f24447DF35b138639).
+
 ## The problem
 
 Each Safe keeps its own owner list, on its own chain. If a signer leaves or loses a key, removing them on one chain
